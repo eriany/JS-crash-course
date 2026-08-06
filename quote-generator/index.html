@@ -147,16 +147,21 @@
     color: var(--muted);
     margin: 0;
   }
+
+  .quote.is-loading { border-left-color: var(--line); }
+  .quote.is-loading .quote__text { color: var(--muted); }
+  .quote.is-error { border-left-color: var(--neg); }
+  .quote.is-error .quote__text { color: var(--neg); font-size: 0.95rem; }
 </style>
 </head>
 <body>
   <main class="card">
-    <span class="branch">task-10-quote-generator</span>
+    <span class="branch">task-10-quote-generator-api</span>
     <p class="eyebrow">Task 10</p>
     <h1>Quote generator</h1>
-    <p class="lede">Quotes come from an array held in script.js.</p>
+    <p class="lede">Quotes are fetched live from dummyjson.com. Needs an internet connection.</p>
 
-      <figure class="quote">
+      <figure class="quote" id="quote" aria-live="polite" aria-busy="false">
         <blockquote class="quote__text" id="quote-text">Press the button for a quote.</blockquote>
         <figcaption class="quote__author" id="quote-author"></figcaption>
       </figure>
