@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To-do list — JS Crash Course</title>
+<style>
+  :root {
+    --paper: #e7ebf0;
+    --surface: #ffffff;
+    --ink: #142230;
+    --muted: #5f7183;
+    --line: #c9d3dd;
+    --accent: #1f5fa8;
+    --pos: #157a4a;
+    --neg: #b0342c;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 32rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1.75rem;
+    box-shadow: 0 1px 2px rgba(20, 34, 48, 0.06), 0 8px 24px rgba(20, 34, 48, 0.07);
+  }
+
+  /* Small tag naming the git branch this page lives on, so the page is
+     self-identifying when you are switching between task branches. */
+  .branch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .branch::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.3rem;
+  }
+
+  h1 {
+    font-size: 1.35rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.4rem;
+  }
+
+  .lede {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--accent);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .btn:hover { background: var(--accent); color: #fff; }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .btn--quiet { border-color: var(--line); color: var(--muted); }
+  .btn--quiet:hover { background: var(--muted); border-color: var(--muted); color: #fff; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+  .field {
+    width: 100%;
+    font: inherit;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .field:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  .add-row {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .add-row .field { flex: 1; }
+
+  .hint {
+    min-height: 1.25rem;
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    color: var(--neg);
+  }
+
+  .task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .task {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.2rem;
+    border-top: 1px solid var(--line);
+    cursor: pointer;
+  }
+
+  .task:last-child { border-bottom: 1px solid var(--line); }
+
+  .task__text { flex: 1; word-break: break-word; }
+
+  /* The "completed" class is what the click handler toggles. */
+  .task.completed .task__text {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .task__delete {
+    font: inherit;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .task__delete:hover { background: var(--neg); border-color: var(--neg); color: #fff; }
+
+  .empty {
+    margin: 0;
+    padding: 0.75rem 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <span class="branch">task-08-todo-list</span>
+    <p class="eyebrow">Task 08</p>
+    <h1>To-do list</h1>
+    <p class="lede">Add a task, click it to mark it done, or delete it outright.</p>
+
+      <div class="add-row">
+        <input class="field" id="task-input" type="text" placeholder="What needs doing?" autocomplete="off">
+        <button type="button" class="btn" id="add-task">Add Task</button>
+      </div>
+      <p class="hint" id="hint"></p>
+
+      <ul class="task-list" id="task-list"></ul>
+      <p class="empty" id="empty">No tasks yet. Add one above.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
