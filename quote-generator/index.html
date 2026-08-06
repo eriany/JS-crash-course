@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote generator — JS Crash Course</title>
+<style>
+  :root {
+    --paper: #e7ebf0;
+    --surface: #ffffff;
+    --ink: #142230;
+    --muted: #5f7183;
+    --line: #c9d3dd;
+    --accent: #1f5fa8;
+    --pos: #157a4a;
+    --neg: #b0342c;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 32rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1.75rem;
+    box-shadow: 0 1px 2px rgba(20, 34, 48, 0.06), 0 8px 24px rgba(20, 34, 48, 0.07);
+  }
+
+  /* Small tag naming the git branch this page lives on, so the page is
+     self-identifying when you are switching between task branches. */
+  .branch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .branch::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.3rem;
+  }
+
+  h1 {
+    font-size: 1.35rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.4rem;
+  }
+
+  .lede {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--accent);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .btn:hover { background: var(--accent); color: #fff; }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .btn--quiet { border-color: var(--line); color: var(--muted); }
+  .btn--quiet:hover { background: var(--muted); border-color: var(--muted); color: #fff; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+  .field {
+    width: 100%;
+    font: inherit;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .field:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  .quote {
+    margin: 0 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--accent);
+  }
+
+  .quote__text {
+    font-size: 1.1rem;
+    line-height: 1.45;
+    margin: 0 0 0.6rem;
+  }
+
+  .quote__author {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <span class="branch">task-10-quote-generator</span>
+    <p class="eyebrow">Task 10</p>
+    <h1>Quote generator</h1>
+    <p class="lede">Quotes come from an array held in script.js.</p>
+
+      <figure class="quote">
+        <blockquote class="quote__text" id="quote-text">Press the button for a quote.</blockquote>
+        <figcaption class="quote__author" id="quote-author"></figcaption>
+      </figure>
+
+      <button type="button" class="btn" id="new-quote">New Quote</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
